@@ -1,0 +1,344 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.66in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage{fontawesome5}
+\usepackage[
+  colorlinks=true,
+  urlcolor=MidnightBlue,
+  linkcolor=MidnightBlue
+]{hyperref}
+\urlstyle{same}
+
+\IfFontExistsTF{Palatino}
+  {\setmainfont{Palatino}}
+  {\setmainfont{Latin Modern Roman}}
+\IfFontExistsTF{Helvetica Neue}
+  {\setsansfont{Helvetica Neue}}
+  {\setsansfont{Latin Modern Sans}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.2em, itemsep=0.18em, topsep=0.18em, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.75em, itemsep=0.24em, topsep=0.2em, parsep=0pt}
+
+\definecolor{cvblue}{HTML}{1F4E79}
+\definecolor{cvgray}{HTML}{444444}
+\definecolor{cvlight}{HTML}{D8E3EC}
+
+\titleformat{\section}
+  {\large\sffamily\bfseries\color{cvblue}}
+  {}
+  {0pt}
+  {\MakeUppercase}
+  [\vspace{0.18em}{\color{cvlight}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{1.15em}{0.65em}
+
+% ---------------------------------------------------------------------------
+% Header
+% ---------------------------------------------------------------------------
+
+\newcommand{\name}[1]{%
+  {\centering\fontsize{24}{28}\selectfont\bfseries #1\par}
+}
+
+\newcommand{\roleline}[2]{%
+  \vspace{0.2em}{\centering\large\color{cvgray}#1\par}
+  {\centering\color{cvgray}#2\par}
+}
+
+\newcommand{\contactitem}[3]{%
+  \href{#2}{\textcolor{cvblue}{#1}\enspace #3}%
+}
+
+\newcommand{\contactline}{%
+  \vspace{0.55em}
+  {\centering\small\sffamily
+    \begin{tabular}{c}
+      \contactitem{\faEnvelope}{mailto:ale.martinezp@gmail.com}{ale.martinezp@gmail.com}
+      \quad
+      \contactitem{\faPhone}{tel:+16033061313}{+1 603 306 1313}
+      \quad
+      \contactitem{\faGlobe}{https://alejandra-martinez.com}{alejandra-martinez.com}\\[0.22em]
+      \contactitem{\faLinkedinIn}{https://www.linkedin.com/in/alejandra-martinez-pereira/}{LinkedIn}
+      \quad
+      \contactitem{\faOrcid}{https://orcid.org/0000-0002-4379-0415}{ORCID}
+      \quad
+      \contactitem{\faGraduationCap}{https://scholar.google.com/citations?user=BRgyCGcAAAAJ\&hl=en}{Google Scholar}
+    \end{tabular}\par}
+  \vspace{0.45em}
+}
+
+% ---------------------------------------------------------------------------
+% Education
+% ---------------------------------------------------------------------------
+
+\newcommand{\degree}[4]{%
+  \textbf{#1} \hfill {\small #2}\\
+  #3%
+  \ifstrempty{#4}{\par}{\\{\footnotesize\color{cvgray}#4}\par}%
+  \vspace{0.48em}
+}
+
+% ---------------------------------------------------------------------------
+% Publications
+%
+% Each subsection of Publications uses the macro whose citation shape it
+% needs. All of them wrap a single \item so they can be dropped straight
+% into an \begin{enumerate} ... \end{enumerate} list. Call sites are
+% responsible for bolding the CV owner's name inside the authors field.
+% ---------------------------------------------------------------------------
+
+% \articleItem[doi]{authors}{year}{title}{journal}{volume/issue/pages}
+\newcommand{\articleItem}[6][]{%
+  \item \begin{minipage}[t]{\linewidth}
+    #2 (#3). #4. \textit{#5}\ifstrempty{#6}{}{, #6}.%
+    \ifstrempty{#1}{}{\ \href{https://doi.org/#1}{doi:#1}.}%
+  \end{minipage}
+}
+
+% \chapterItem{authors}{year}{chapter title}{book/volume title}
+\newcommand{\chapterItem}[4]{%
+  \item \begin{minipage}[t]{\linewidth}
+    #1 (#2). #3. In \textit{#4}.
+  \end{minipage}
+}
+
+% \guideItem{authors}{year}{title}{publisher, location}
+\newcommand{\guideItem}[4]{%
+  \item \begin{minipage}[t]{\linewidth}
+    #1 (#2). \textit{#3}. #4.
+  \end{minipage}
+}
+
+% \pendingItem{authors}{status tag}{title}{journal (optional)}
+\newcommand{\pendingItem}[4]{%
+  \item \begin{minipage}[t]{\linewidth}
+    #1 #2. #3.\ifstrempty{#4}{}{\ \textit{#4}.}
+  \end{minipage}
+}
+
+% \progressItem{authors}{title}
+\newcommand{\progressItem}[2]{%
+  \item \begin{minipage}[t]{\linewidth}
+    #1 #2.
+  \end{minipage}
+}
+
+\newcommand{\subsectionlabel}[1]{%
+  \vspace{0.25em}{\sffamily\bfseries\color{cvgray}#1}\par\vspace{0.1em}
+}
+
+% ---------------------------------------------------------------------------
+% Presentations / dated single-line entries
+% ---------------------------------------------------------------------------
+
+\newcommand{\presentationentry}[2]{%
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.42in}@{\hspace{0.18in}}X@{}}
+    \small\textcolor{cvgray}{#1} & #2
+  \end{tabularx}\par\vspace{0.35em}
+}
+
+\newcommand{\cvitem}[3][0.82in]{%
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{#1}@{\hspace{0.28in}}X@{}}
+    \small\textcolor{cvgray}{#2} & #3
+  \end{tabularx}\par\vspace{0.35em}
+}
+
+% ---------------------------------------------------------------------------
+% Academic employment
+% ---------------------------------------------------------------------------
+
+\newcommand{\researchentry}[5]{%
+  \Needspace{7\baselineskip}
+  \par\vspace{0.15em}
+  \begin{tabularx}{\textwidth}{@{}X>{\raggedleft\arraybackslash}p{1.05in}@{}}
+    \textbf{#2} & \small\textcolor{cvgray}{#1}
+  \end{tabularx}\\[-0.1em]
+  \begin{minipage}{\textwidth}
+    \textit{#3}\\
+    {\small PI: #4}\\
+    {\small Funding agency: #5}
+  \end{minipage}\par\vspace{0.6em}
+}
+
+% ---------------------------------------------------------------------------
+% Teaching: \teachingentry{year}{headline}{institution/program line}
+% ---------------------------------------------------------------------------
+
+\newcommand{\teachingentry}[3]{%
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.42in}@{\hspace{0.18in}}X@{}}
+    \small\textcolor{cvgray}{#1} &
+    \begin{minipage}[t]{\linewidth}
+      #2\\[-0.05em]
+      \small\textcolor{cvgray}{#3}
+    \end{minipage}
+  \end{tabularx}\par\vspace{0.35em}
+}
+
+% ---------------------------------------------------------------------------
+% References: \referenceItem{name, credentials}{title/role}{institution}{email}
+% ---------------------------------------------------------------------------
+
+\newcommand{\referenceItem}[4]{%
+  \textbf{#1}\\
+  #2\\
+  #3\\
+  {\small Contact: \href{mailto:#4}{#4}}\par\vspace{0.6em}
+}
+
+\begin{document}
+
+\name{Marcela Maria Alejandra Martinez Pereira}
+\roleline{Research Scientist}{Center for Technology and Behavioral Health, Dartmouth College}
+\contactline
+
+\section{Education}
+
+\degree{PhD in Sociology}{2021}{Pontificia Universidad Católica de Chile, Santiago, Chile}{Dissertation: Care in pregnancy and breastfeeding among migrant women from the Chile Crece Contigo Program.\\Funding: National Research and Development Agency (ANID, Chile).}
+
+\degree{Master of Science in Sociology}{2018}{Pontificia Universidad Católica de Chile, Santiago, Chile}{}
+
+\degree{Master of Arts in Latin-American Studies}{2015}{Universidad Alberto Hurtado, Santiago, Chile}{}
+
+\degree{Bachelor of Science in Social Science}{2012}{Universidad Nacional de Asunción, Asunción, Paraguay}{}
+
+\section{Publications}
+
+\subsectionlabel{Peer-Reviewed Articles}
+\begin{enumerate}
+  \articleItem{\textbf{Martinez-Pereira, A.}, Badola, S., Mistler, L. A., Yen, R., Alilonu, N., Onsando, W. M., Khaleghzadegan, S., \& Barr, P. J.}{2026}{Modifications to the Roter Interaction Analysis System (RIAS) coding scheme: A scoping review}{Patient Education and Counseling}{109566}
+  \articleItem{\textbf{Martinez-Pereira, A.}, Mistler, L. A., Tarczewski, S., Arcila-Mesa, M., Rapozo, C., Chodosh, J., \& Barr, P. J.}{2026}{Using community engagement studios to involve persons living with dementia and their care partners in research design}{Journal of Alzheimer's Disease}{110(4), 1632--1639}
+  \articleItem{Mistler, L., \textbf{Martínez-Pereira, A.}, Chodosh, J., \& Barr, P.}{2026}{Who takes care of the care partners? Asking care partners of persons with dementia about their mental health}{Dartmouth Journal of Healthcare Delivery Science}{1:2(e0012)}
+  \articleItem{\textbf{Martínez-Pereira, A.}, Mercado-Órdenes, M., Olivari, C., Antipichún, A., \& Rocha-Jiménez, T.}{2025}{Transnational parenthood: A qualitative study on mental health among Haitians living in Santiago de Chile}{International Journal of Migration, Health and Social Care}{21(1), 149--160}
+  \articleItem{Dois, A., Fernández-González, L., \textbf{Martínez-Pereira, A.}, Villarroel, L., Russo, M., Sepúlveda, D., \& Bravo, P.}{2024}{Construcción y validación guía para las buenas prácticas de comunicación de riesgo durante crisis sanitarias}{Horizonte de Enfermería}{35(2), 595--607}
+  \articleItem{Rocha-Jiménez, T., Olivari, C., \textbf{Martinez, A.}, Knipper, M., \& Cabieses, B.}{2023}{``Border closure only increased precariousness'': A qualitative analysis of the effects of restrictive measures during the COVID-19 pandemic on Venezuelan's health and human rights in South America}{BMC Public Health}{23, 1846}
+  \articleItem{Klimesch, A., \textbf{Martinez, A.}, Topf, C., Harter, M., Scholl, I., \& Bravo, P.}{2023}{Conceptualization of patient-centered care in Latin America: A scoping review}{Health Expectations}{26(5):1820-1831}
+  \articleItem{Bravo, P., \textbf{Martinez-Pereira, A.}, Fernandez-Gonzalez, L., \& Dois, A.}{2023}{What is needed to effectively communicate risk during a health crisis? A qualitative study with international experts based on the COVID-19 pandemic}{BMJ Open}{13, e067531}
+  \articleItem{Dois-Castellón, A., Bravo-Valenzuela, P., \& \textbf{Martínez-Pereira, A.}}{2023}{Construcción y validación de una herramienta de auto-instrucción para el Buen Trato en el encuentro clínico}{Revista Médica de Chile}{}
+  \articleItem[10.1080/23293691.2022.2043605]{\textbf{Martínez-Pereira, A.}}{2022}{Exclusive breastfeeding and migrant mothers' agency in Chile}{Women's Reproductive Health}{}
+  \articleItem{Dois Castellón, A., Bravo Valenzuela, P., \& \textbf{Martínez Pereira, A.}}{2022}{El Buen Trato en el encuentro clínico de enfermería características y atributos}{Index de Enfermería}{31(4), 14114}
+  \articleItem{Dois, A., Bravo, P., Uribe, C., \& \textbf{Martínez, A.}}{2022}{Participación en el proceso reproductivo: Toma de decisiones durante el embarazo y parto}{Revista Peruana de Ginecología y Obstetricia}{68(3)}
+  \articleItem[10.1016/j.zefq.2022.04.022]{Bravo, P., Dois, A., \textbf{Martínez, A.}, González-Agüero, A., Soto G., Rioseco, A., Campos S., Bustamante, C., Vargas, I., \& Stacey, D.}{2022}{Advancing towards the implementation of patient-centred care in Chile: An opportunity to effectively practice shared decision-making}{Zeitschrift für Evidenz, Fortbildung und Qualität im Gesundheitswesen}{}
+\end{enumerate}
+
+\subsectionlabel{Protocols}
+\begin{enumerate}
+  \articleItem{Barr, P. J., \textbf{Martinez-Pereira, A.}, O'Malley, J., Carpenter-Song, E., Bruce, M. L., Jacobson, N., Onsando, W. M., Khaleghzadegan, S., Flaherty, E., Ganoe, C., Hernandez, D., Mistler, L., Oh, L., Tarczewski, S., \& Chodosh, J.}{2025}{Evaluating the role of visit audio recordings in triadic dementia care: Study protocol}{BMC Geriatrics}{25(1), 956}
+  \articleItem{Bravo, P., Dois, A., Villarroel, L., Gonzalez, M., Fernandez, L., Sanchez, C., \textbf{Martinez, A.}, Turen, V., Quezada, C., Guasalaga, M. E., \& Harter, M.}{2023}{Factors influencing the implementation of shared decision-making in breast cancer care: Protocol for a mixed-methods study}{BMJ Open}{13, e074111}
+\end{enumerate}
+
+\subsectionlabel{Book Chapters and Guides}
+\begin{enumerate}
+  \chapterItem{Bravo, P., \textbf{Martínez, A.}, \& Ramaciotti, C.}{2023}{Apoyo para la decisión de participar o no en una investigación en salud: El valor del proceso de consentimiento informado}{Ética y seguridad en la investigación. Aprendizajes y desafíos}
+  \chapterItem{Bravo, P., \textbf{Martínez, A.}, Fernández González, L., \& Dois, A.}{2023}{Autoridad médica: Tensiones y quiebres}{Figuras de Autoridad}
+  \guideItem{Bravo, P., \textbf{Martínez, A.}, Dois, A., Fernández, L., Sepúlveda, D., Villarroel, L., \& Russo, M.}{2021}{Guía de buenas prácticas para la comunicación de riesgo durante una crisis sanitaria}{Pontificia Universidad Católica de Chile, Santiago, Chile}
+\end{enumerate}
+
+\subsectionlabel{Articles/Book Chapter under Review}
+\begin{enumerate}
+  \pendingItem{Rocha-Jiménez, T., Sossa, A., \textbf{Martínez-Pereira, A.}}{[Book chapter under review]}{Paternidad transnacional, masculinidades y salud mental entre hombres haitianos en Chile y México}{}
+  \pendingItem{Stockdill, M., \textbf{Martinez-Pereira, A.}, Barr, P., Jablonski, R., Freundlich, N., Odom, J.N., Puga, F., Underwood, E., \& Bratches, R.}{[Article under review]}{Family Caregiver Perspectives on Medication-related Care Resistant Behaviors Among Persons Living with Dementia: A Qualitative Study}{JMIR Formative Research}
+\end{enumerate}
+
+\subsectionlabel{Articles in Progress}
+\begin{enumerate}
+  \progressItem{\textbf{Martinez-Pereira, A.}, Badola, S., Brigham, G., Shipulski, L., Bagley, P., Blunt, H., \& Barr, P.}{Impact of the interpreter on the interpersonal communication between patients and clinicians during healthcare interactions: A systematic review}
+  \progressItem{\textbf{Martinez-Pereira, A.}, Amell-Angst, T., Madden, C., Shipulski, L., Bagley, P., \& Barr, P.}{Mapping health interventions for Latino and Latina farmworkers in the United States: A scoping review}
+\end{enumerate}
+
+\section{Presentations}
+
+\subsectionlabel{Scientific Posters}
+\presentationentry{2026}{Facilitators and challenges in communication between persons living with dementia and their care partners during primary care visits. Gerontological Society of America 2026 Annual Scientific Meeting, National Harbor, Maryland, US.}
+\presentationentry{2026}{Impact of the interpreter on the interpersonal communication between patients and clinicians during healthcare interactions: a systematic review. 46th Annual NNE CO-OP PCBRN, Stowe, Vermont, US.}
+\presentationentry{2023}{Expectation vs Reality: Narratives of pregnant women trying to follow guidelines from the Chile Crece Contigo Program. International Conference on Communication in Healthcare, San Juan, Puerto Rico.}
+\presentationentry{2022}{Promoting Patient Participation in Care: Transferring knowledge on patient centered research, education, and clinical practice (PRO-PACT). International Shared Decision-Making Conference, Kolding, Denmark.}
+\presentationentry{2022}{How is patient centered care being taught in the undergraduate programs? A review of the Faculty of Medicine at a Chilean University. International Shared Decision-Making Conference, Kolding, Denmark.}
+\presentationentry{2022}{Conceptualization of Patient-Centered Care in Latin America -- A Scoping Review. International Shared Decision-Making Conference, Kolding, Denmark.}
+
+\subsectionlabel{Oral Presentations}
+\presentationentry{2026}{Barriers and Facilitators of Interpersonal Communication in Triadic Dementia Conversations. International Shared Decision-Making Conference, Hanover, New Hampshire, US.}
+\presentationentry{2026}{Exploring shared decision-making during triadic dementia care. International Shared Decision-Making Conference, Hanover, New Hampshire, US.}
+\presentationentry{2026}{Adapting a Shared Decision-Making Measure for Triadic Primary Care Encounters in Dementia Care: Lessons from Audio-Based Analysis. International Shared Decision-Making Conference, Hanover, New Hampshire, US.}
+\presentationentry{2025}{Impact of the interpreter on the interpersonal communication between patients and clinicians during healthcare interactions: a systematic review. International Conference on Communication in Healthcare, Quebec, Canada.}
+\presentationentry{2025}{Development of a behavioral coding system to measure interpersonal communication in the dementia setting. International Conference on Communication in Healthcare, Quebec, Canada.}
+\presentationentry{2024}{Exploring the level of shared decision-making during triadic dementia care. International Shared Decision-Making Conference, Lausanne, Switzerland. \href{https://doi.org/10.1136/bmjebm-2024-SDC.167}{doi:10.1136/bmjebm-2024-SDC.167}.}
+\presentationentry{2023}{Community Engagement Studios with patients living with dementia and their care partners. International Conference on Communication in Healthcare, San Juan, Puerto Rico.}
+\presentationentry{2020}{Negociaciones e imaginarios en la lactancia materna exclusiva en mujeres migrantes en Santiago de Chile. VI Congreso Asociación Latinoamericana de Antropología [online].}
+\presentationentry{2019}{Cuidados en la atención prenatal: Experiencia de mujeres migrantes embarazadas en la Región Metropolitana de Chile. XXXII Congreso Internacional Asociación Latinoamericana de Sociología (ALAS), Lima, Perú.}
+\presentationentry{2016}{Control reproductivo y violencia de pareja en mujeres en edad fértil, un estudio cualitativo sobre la violencia basada en género. Encuentro de Investigadores: Construyendo el Conocimiento Científico en el Paraguay, Asunción, Paraguay.}
+\presentationentry{2015}{Migrantes colombianas y peruanas en relaciones de pareja con chilenos: Roles de género y realidades migratorias en Santiago de Chile. Avances de investigación. Inmigrantes en Santiago, ¿el sueño chileno?, Universidad de Chile, Santiago, Chile.}
+\presentationentry{2014}{Factores de la violencia de pareja en Paraguay. 8º Congreso Chileno de Sociología La Serena 2014 y encuentro PRE-ALAS 2015, La Serena, Chile.}
+\presentationentry{2013}{Comportamiento al inicio sexual de adolescentes y jóvenes paraguayas. Análisis de la ENDSR 1995/1996, ENDSSR 2004 y 2008. VI Taller Paraguay desde las Ciencias Sociales, Buenos Aires, Argentina.}
+
+\section{Invited Panels \& Professional Engagement}
+
+\cvitem[1.35in]{May 20, 2024}{Panelist, Género, salud y migración en las Américas\newline Lancet Migration Latin America Hub}
+\cvitem[1.35in]{April 23, 2024}{Panelist, Migration and Social Determinants of Health in the Upper Valley\newline The John Sloan Dickey Center for International Understanding, Dartmouth}
+
+\section{Academic Employment}
+
+\researchentry{2025--2031}{VITALS Trial: Comparing the Impact of Video Integration to Traditional Amyotrophic Lateral Sclerosis Visit Communication on Patient and Caregiver Quality of Life}{Co-Investigator}{Paul J. Barr, Geisel School of Medicine, Dartmouth / Suma Babu, Massachusetts General Health}{Patient Centered Outcome Research Institute (PCORI)}
+\researchentry{2023--2027}{VOiCES\textsuperscript{3}. The Role of Visit Audio Recordings in Triadic Dementia Care}{Research Scientist}{Paul J. Barr, Geisel School of Medicine, Dartmouth / Joshua Chodosh, New York University}{National Institute on Aging, R01AG077113}
+\researchentry{2020--2022}{Promoting Patient Participation in Care: Transferring knowledge on patient-centered research, education, and clinical practice (PRO-PACT)}{Research coordinator}{Paulina Bravo, Pontificia Universidad Católica de Chile / Martin Harter, University Medical Center Hamburg-Eppendorf}{Ministry of Education and Research, Germany}
+\researchentry{2022}{Strengthening training in Person-Centered Care in undergraduate careers at the School of Medicine, Pontificia Universidad Católica de Chile}{Co-investigator}{Gabriela Soto, Pontificia Universidad Católica de Chile}{Pontificia Universidad Católica de Chile}
+\researchentry{2022}{Autonomy as an experience of care centered on people living with multimorbidity}{Research assistant}{Angelina Dois, Pontificia Universidad Católica de Chile}{School of Nursing, Pontificia Universidad Católica de Chile}
+\researchentry{2022}{Factors influencing the implementation of shared decision-making: The case of breast cancer treatment in Chile}{Research coordinator}{Paulina Bravo, Pontificia Universidad Católica de Chile}{FONDECYT Regular, National Research and Development Agency (ANID, Chile)}
+\researchentry{2020--2022}{A decision aid for informed decision-making regarding mammography in public healthcare users (Trial registration: NCT04948983 at ClinicalTrials.gov)}{Research coordinator}{Paulina Bravo, Pontificia Universidad Católica de Chile}{Fondo Nacional de Investigación en Salud (FONIS), SA18I0002}
+\researchentry{2021--2022}{``When reality overcomes intention'': A study of migration and depression symptoms among Haitians living in Santiago de Chile and Tijuana, México}{Research assistant}{Teresita Rocha-Jiménez}{FONDECYT Iniciación, National Research and Development Agency (ANID, Chile)}
+\researchentry{2020--2021}{Development of a best practice guide for risk communication associated with the COVID-19 pandemic}{Research coordinator}{Paulina Bravo, Pontificia Universidad Católica de Chile}{National Research and Development Agency (ANID, Chile)}
+\researchentry{2011--2012}{Intimate Partner Violence and reproductive coercion against women in Paraguay}{Research assistant}{Mercedes Melian, Centro Paraguayo de Estudios de Población}{World Health Organization}
+\researchentry{2010--2012}{Women at risk: Detection of women at risk of infection with HIV, unplanned pregnancies, fetal loss and violence victimization in Paraguay}{Research assistant}{Mercedes Melian, Centro Paraguayo de Estudios de Población}{World Health Organization}
+\researchentry{2012}{New contributions to the study of violence against women in Paraguay}{Research assistant}{Mercedes Melian, Centro Paraguayo de Estudios de Población}{UN Women}
+
+\Needspace{8\baselineskip}
+\section{Teaching}
+
+\teachingentry{2026}{Guest lecturer, Embodying Care: Immigration, Health, and the Medical Humanities (SPAN 73.14)}{Dartmouth College}
+\teachingentry{2025}{Guest lecturer, Medical Spanish Pathway}{Geisel School of Medicine at Dartmouth}
+\teachingentry{2022}{Adjunct Instructor, Ética y buenas prácticas en la investigación biomédica}{Pontificia Universidad Católica de Chile}
+\teachingentry{2022}{Adjunct Instructor, Proyecto de tesis}{Pontificia Universidad Católica de Chile}
+\teachingentry{2021}{Teaching Assistant, Estrategias de promoción en salud}{Pontificia Universidad Católica de Chile}
+\teachingentry{2021}{Teaching Assistant, Bioética aplicada a la investigación en salud}{Pontificia Universidad Católica de Chile}
+\teachingentry{2021}{Teaching Assistant, Ética y buenas prácticas en la investigación biomédica}{Pontificia Universidad Católica de Chile}
+\teachingentry{2020}{Teaching Assistant, Ética y buenas prácticas en la investigación biomédica}{Pontificia Universidad Católica de Chile}
+\teachingentry{2019}{Adjunct Instructor, Proyecto de tesis}{Pontificia Universidad Católica de Chile}
+\teachingentry{2018}{Teaching Assistant, Diseño de investigación cualitativa}{Pontificia Universidad Católica de Chile}
+
+\section{Mentoring}
+
+\cvitem{2025--Present}{Shantel Sosa, Fourth-year medical student\newline Geisel School of Medicine at Dartmouth; Latino Medical Student Association}
+\cvitem{2025--Present}{Jeimmy Rodriguez Little, Third-year medical student\newline Geisel School of Medicine at Dartmouth; Latino Medical Student Association}
+\cvitem{2025--Present}{Charlotte Madden, First-year medical student\newline Geisel School of Medicine at Dartmouth}
+\cvitem{2024--2025}{Project Salud\newline Geisel School of Medicine at Dartmouth}
+\cvitem{2023--Present}{Sachi Badola, B.A. in Biology and Sociology, pre-medical track\newline Undergraduate Research Assistantship at Dartmouth (URAD)}
+\cvitem{2023--Present}{Salar Khaleghzadegan, PhD Candidate\newline PhD in Health Policy and Clinical Practice, The Dartmouth Institute}
+\cvitem{2023--Present}{Wambui M. Onsando, PhD Candidate\newline PhD in Health Policy and Clinical Practice, The Dartmouth Institute}
+
+\Needspace{6\baselineskip}
+\section{Awards}
+
+\cvitem{2024}{Summer Institute. The Advancing Workforce Analysis and Research for Dementia (AWARD), San Francisco, USA.}
+\cvitem{2017--2021}{PhD Scholarship, National Research and Development Agency, Chile.}
+\cvitem{2014--2015}{Master Scholarship, International Cooperation Agency, Chile.}
+
+\section{Professional Societies}
+
+\cvitem{2024--2026}{President, Early Career Researchers Advisory Committee\newline International Shared Decision-Making Society.}
+\cvitem{2022--2024}{Secretary, Early Career Researchers Advisory Committee\newline International Shared Decision-Making Society.}
+
+\section{University Service}
+
+\cvitem{2025--2026}{Co-Leader, Latinx Hispanic Caribbean (LHC) Network\newline Employee Resource Network (ERN), Dartmouth College}
+
+\end{document}

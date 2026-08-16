@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.firebase/
+.DS_Store
+
+# cv: ignore everything except tex and pdf
+cv/*
+!cv/*.tex
+!cv/*.pdf
