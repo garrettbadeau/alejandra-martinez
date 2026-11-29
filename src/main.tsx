@@ -134,7 +134,7 @@ const profileLinks = [
   },
   {
     label: "Email",
-    href: "mailto:alejandra.martinez@dartmouth.edu",
+    href: "mailto:ale.martinezp@gmail.com",
     icon: "email",
     className: "email",
   },
@@ -294,8 +294,8 @@ function ContactPage() {
     <div className="page">
       <Section id="contact" title="Contact">
         <p>
-          <a href="mailto:alejandra.martinez@dartmouth.edu">
-            alejandra.martinez@dartmouth.edu
+          <a href="mailto:ale.martinezp@gmail.com">
+            ale.martinezp@gmail.com
           </a>
         </p>
       </Section>
