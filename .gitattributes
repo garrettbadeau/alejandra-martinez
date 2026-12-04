@@ -1,0 +1,30 @@
+# Normalize line endings for text files
+* text=auto eol=lf
+
+# Source and config
+*.ts text
+*.tsx text
+*.js text
+*.css text
+*.html text
+*.json text
+*.md text
+*.tex text
+*.svg text
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+
+# Keep lockfile diffs out of the way
+package-lock.json -diff linguist-generated
+
+# Keep the CV (LaTeX) out of GitHub's language stats
+*.tex linguist-detectable=false
